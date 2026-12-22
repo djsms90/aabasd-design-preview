@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AABASD home page · design preview</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="f-a1.css">
+<style>
+:root{
+  /* Brand palette, taken from the live Wix theme and the logo */
+  --cream:#fff6ef; --cream-2:#fdeee3; --peach:#f9c5b4; --peach-deep:#f3a78f;
+  --clay:#9e3b1b; --mint:#a0d8cf;
+  --ink:#1d0e03; --ink-2:#56483e;
+  --blue:#233883; --blue-ink:#16245a; /* logo blue */
+  --display:"Cormorant Garamond", Georgia, serif;
+  --body:"Cormorant Garamond", Georgia, serif;
+  --wrap:min(1180px, 100% - 40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 1.25rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--peach);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:var(--blue);text-underline-offset:.2em}
+a:hover{color:var(--blue-ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:20}
+.skip:focus{left:8px}
+.skip:hover{color:#fff}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1.125rem/1 var(--body);letter-spacing:.05em;text-decoration:none;padding:.95rem 1.5rem;border-radius:2px;border:1.5px solid transparent;transition:background .2s, color .2s, transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn-join{background:var(--blue);color:#fff}
+.btn-join:hover{background:var(--blue-ink);color:#fff}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--cream)}
+.btn:active{transform:translateY(1px)}
+
+/* header */
+.top{background:var(--cream);border-bottom:1px solid #eedccd;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:1.5rem;min-height:84px}
+.logo{flex:none;background:#fff;padding:6px 8px;box-shadow:0 1px 2px rgb(29 23 20 / .08)}
+.logo img{width:118px;height:auto}
+.nav{display:flex;gap:1.4rem;margin-left:auto;font:500 1.0625rem/1 var(--display);letter-spacing:.05em}
+.nav a{color:var(--ink);text-decoration:none;padding:.4rem 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:1.1rem}
+.donate-link{font:600 1.0625rem/1 var(--display);letter-spacing:.05em;color:var(--clay);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.menu-btn{display:none;background:none;border:1.5px solid var(--ink);color:var(--ink);font:700 1.0625rem/1 var(--body);padding:.7rem .9rem;border-radius:2px}
+.mobile-nav{display:none}
+
+/* hero */
+.hero{position:relative;background:#e9b9a0 url("images/ae3662_06875d44051d4f8282c52afc245ba845~mv2.jpg") center 30%/cover no-repeat}
+.hero .wrap{display:flex;min-height:620px;align-items:center;padding-block:64px}
+.hero-card{background:rgb(255 246 238 / .96);max-width:560px;padding:52px 52px 48px}
+.hero h1{font:600 clamp(2.6rem,4.6vw,4.1rem)/1.04 var(--display);margin:0 0 1.25rem;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:0 0 2rem;color:var(--ink-2);font-size:1.25rem;max-width:44ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* next event band */
+.next{background:var(--peach)}
+.next .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:center;padding-block:34px}
+.date{display:grid;place-items:center;width:104px;height:112px;background:var(--cream);text-align:center;line-height:1}
+.date b{display:block;font:700 3rem/1 var(--display)}
+.date span{font:700 1rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.date small{font:600 .95rem/1 var(--body);color:var(--ink-2);margin-top:.35rem;display:block}
+.next h2{font:600 2.1rem/1.1 var(--display);margin:0 0 .35rem}
+.next p{margin:0;color:var(--ink-2)}
+.next .state{display:inline-block;margin-top:.6rem;font-size:1.0625rem;color:var(--ink);font-weight:700}
+
+/* mission */
+.mission .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;padding-block:96px 88px;align-items:start}
+.mission h2{font:600 clamp(2.2rem,3.4vw,3.1rem)/1.08 var(--display);margin:0;text-wrap:balance}
+.mission-copy p{margin:0 0 1.1rem;max-width:64ch}
+.mission-copy p:last-child{margin-bottom:0}
+.olive{margin-top:2.5rem;width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* membership */
+.join{background:var(--cream-2);border-block:1px solid #f0dccb}
+.join .wrap{padding-block:88px}
+.join-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.5rem}
+.join h2{font:600 clamp(2.2rem,3.4vw,3.1rem)/1.08 var(--display);margin:0 0 .6rem}
+.join-head p{margin:0;max-width:56ch;color:var(--ink-2)}
+.tiers{list-style:none;margin:0;padding:0;border-top:1px solid #d8bfae}
+.tiers li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:2rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid #d8bfae}
+.tiers h3{font:600 1.5rem/1.15 var(--display);margin:0}
+.tiers p{margin:0;color:var(--ink-2);font-size:1.0625rem}
+.price{font:600 1.6rem/1 var(--display);white-space:nowrap;text-align:right}
+.price small{font:500 1rem var(--body);color:var(--ink-2)}
+.note{font-size:.95rem;color:var(--ink-2);margin-top:1.25rem}
+
+/* past events */
+.past .wrap{padding-block:96px}
+.past-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.past h2{font:600 clamp(2.2rem,3.4vw,3.1rem)/1.08 var(--display);margin:0}
+.past-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.ev{margin:0}
+.ev img{width:100%;height:100%;object-fit:cover}
+.ev .ph{overflow:hidden;background:var(--peach)}
+.ev figcaption{padding-top:.75rem}
+.ev h3{font:600 1.45rem/1.15 var(--display);margin:0}
+.ev p{margin:.2rem 0 0;color:var(--ink-2);font-size:1rem}
+.ev-a{grid-column:span 7}.ev-a .ph{aspect-ratio:3/2}
+.ev-b{grid-column:span 5}.ev-b .ph{aspect-ratio:4/3.3}
+.ev-c,.ev-d,.ev-e{grid-column:span 4}.ev-c .ph,.ev-d .ph,.ev-e .ph{aspect-ratio:4/3}
+
+/* three paths */
+.paths{background:var(--peach)}
+.paths .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-block:0}
+.path{padding:56px 40px 60px;border-left:1px solid var(--peach-deep)}
+.path:first-child{border-left:0;padding-left:0}
+.path h2{font:600 2rem/1.1 var(--display);margin:0 0 .75rem}
+.path p{margin:0 0 1.4rem;color:var(--ink-2);font-size:1.0625rem}
+.path a.more{font:600 1.0625rem var(--body);color:var(--ink)}
+
+/* footer */
+.foot{background:var(--mint);color:var(--ink)}
+.foot .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;padding-block:64px 40px}
+.foot h2{font:600 2rem/1.1 var(--display);margin:0 0 1rem;color:var(--ink)}
+.foot h2::after{content:"";display:block;width:24px;height:3px;background:var(--blue);margin-top:.6rem}
+.foot p{margin:0 0 .8rem}
+.foot a{color:var(--ink)}
+.foot ul{list-style:none;margin:0;padding:0;columns:2;font-size:1.0625rem}
+.foot li{margin-bottom:.45rem}
+.legal{border-top:1px solid rgb(29 14 3 / .2);padding-block:18px;font-size:.95rem}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .menu-btn{display:inline-flex}
+  .top .wrap{min-height:72px;gap:.75rem}
+  .top-actions{margin-left:auto}
+  .donate-link{display:none}
+  .mobile-nav[data-open]{display:block;border-top:1px solid #eedccd}
+  .mobile-nav ul{list-style:none;margin:0;padding:.5rem 20px 1.25rem}
+  .mobile-nav a{display:block;padding:.75rem 0;color:var(--ink);text-decoration:none;font:500 1.35rem/1.2 var(--display);border-bottom:1px solid #f0dccb}
+}
+@media (max-width:760px){
+  body{font-size:1.125rem}
+  .logo img{width:92px}
+  .btn{padding:.85rem 1.1rem;font-size:1rem}
+  .top .btn-join{padding:.75rem .9rem}
+  .hero{background-position:22% 30%}
+  .hero .wrap{min-height:0;padding-block:180px 0;align-items:end}
+  .hero-card{padding:30px 24px 32px;margin-inline:-20px;max-width:none;width:calc(100% + 40px)}
+  .next .wrap{grid-template-columns:auto 1fr;gap:1.1rem 1.25rem;padding-block:26px}
+  .next .wrap>.btn{grid-column:1/-1;justify-content:center}
+  .date{width:80px;height:92px}.date b{font-size:2.4rem}
+  .next h2{font-size:1.6rem}
+  .mission .wrap{grid-template-columns:1fr;gap:28px;padding-block:64px}
+  .tiers li{grid-template-columns:1fr auto;gap:.35rem 1rem}
+  .tiers li p{grid-column:1/-1;grid-row:2}
+  .join .wrap,.past .wrap{padding-block:64px}
+  .past-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:0 20px 8px}
+  .ev{flex:0 0 78%;scroll-snap-align:start}
+  .ev .ph{aspect-ratio:4/3 !important}
+  .paths .wrap{grid-template-columns:1fr}
+  .path,.path:first-child{padding:36px 0;border-left:0;border-top:1px solid var(--peach-deep)}
+  .path:first-child{border-top:0}
+  .foot .wrap{grid-template-columns:1fr;gap:32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Arab American Bar Association of San Diego, home"><img src="images/ae3662_fc2dae413ca9430cbcf7d840ea83dff7~mv2.jpg" alt="AABA, Arab American Bar Association, San Diego" width="1060" height="708"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" aria-current="page">Home</a>
+      <a href="#events">Events</a>
+      <a href="#about">About the Board</a>
+      <a href="#scholarship">Scholarship</a>
+      <a href="#endorsements">Endorsements</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+    <div class="top-actions">
+      <a class="donate-link" href="#donate">Donate</a>
+      <a class="btn btn-join" href="#join">Join AABASD</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mnav" aria-label="Main">
+    <ul>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#about">About the Board</a></li>
+      <li><a href="#scholarship">Scholarship</a></li>
+      <li><a href="#endorsements">Endorsements</a></li>
+      <li><a href="#donate">Donate</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-card">
+        <h1 id="h1">Arab American Bar Association of San Diego</h1>
+        <p>The unifying voice of the Arab American legal community in San Diego. Membership is open to attorneys, judges, legal professionals and students. You do not need to identify as Arab to join.</p>
+        <div class="actions">
+          <a class="btn btn-join" href="#join">Join AABASD</a>
+          <a class="btn btn-line" href="#next">See the next event</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next" id="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="date" aria-hidden="true"><div><span>Apr</span><b>23</b><small>2027</small></div></div>
+      <div>
+        <h2 id="next-h">Third Annual Gala</h2>
+        <p>Friday, April 23, 2027 · 6:00 to 10:30 PM · San Diego, venue to be announced</p>
+        <span class="state">Tickets are not on sale yet</span>
+      </div>
+      <a class="btn btn-line" href="mailto:aabasandiego@gmail.com?subject=Third%20Annual%20Gala">Ask about the gala</a>
+    </div>
+  </section>
+
+  <section class="mission" id="about" aria-labelledby="mission-h">
+    <div class="wrap">
+      <div>
+        <h2 id="mission-h">Who we are</h2>
+        <img class="olive" src="images/ae3662_0d0b6807d63d43b99d53804ea9c5f166~mv2.webp" alt="" loading="lazy">
+      </div>
+      <div class="mission-copy">
+        <p>The Arab American Bar Association of San Diego (“AABA-SD”) is a 501(c)(6) professional organization which seeks to be the unifying voice of the Arab American legal community in San Diego. This organization strives to build, support, and empower a pipeline of leaders in the Arab American legal community as well as to provide a source of mentorship to law students and new attorneys. To that end, the AABA-SD organizes networking and social events for members and provides members with a platform by which to seek advice and guidance from one-another. The AABA-SD is dedicated to promoting diversity on the bench and the bar, and to ensuring equity within our justice system.</p>
+        <p>AABA-SD is an affiliate member of the San Diego Unity Bar which purpose is to support and ensure the diversification of the bench, endorse exemplary diverse judicial candidates, become involved in contested elections of diverse judicial officers, and collaborate and speak out on important community issues.</p>
+        <p><a href="#about">Meet the board</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-h">
+    <div class="wrap">
+      <div class="join-head">
+        <div>
+          <h2 id="join-h">Become a member</h2>
+          <p>AABA-SD welcomes members of all levels of experience within the legal profession. Members do not need to identify as Arab to join.</p>
+        </div>
+        <a class="btn btn-join" href="#join">Start your membership</a>
+      </div>
+      <ul class="tiers">
+        <li><h3>Student</h3><p>Enrolled in law school, preparing for the Bar, or awaiting results.</p><span class="price">Free</span></li>
+        <li><h3>Attorney, under 5 years</h3><p>Admitted to practice for under five years and in good standing.</p><span class="price">$30 <small>/ year</small></span></li>
+        <li><h3>Associate</h3><p>Works in the legal profession and shares AABA-SD’s mission.</p><span class="price">$30 <small>/ year</small></span></li>
+        <li><h3>Attorney, 5 years and over</h3><p>Practicing law for five years or more and in good standing.</p><span class="price">$50 <small>/ year</small></span></li>
+        <li><h3>Judiciary</h3><p>An active or retired member of the judiciary in the United States.</p><span class="price">$50 <small>/ year</small></span></li>
+        <li><h3>Honorary</h3><p>Designated by resolution of the Board.</p><span class="price"><small>By invitation</small></span></li>
+      </ul>
+      <p class="note">Prices are from the current site and are being confirmed by the board.</p>
+    </div>
+  </section>
+
+  <section class="past" id="events" aria-labelledby="past-h">
+    <div class="wrap">
+      <div class="past-head">
+        <h2 id="past-h">Past events</h2>
+        <a href="#events">All events and photos</a>
+      </div>
+      <div class="past-grid">
+        <figure class="ev ev-a"><div class="ph"><img src="images/ae3662_1971398eb6204c7e9c4ea4c19cb4308e~mv2.jpg" alt="A full room of teams at tables during trivia night" loading="lazy"></div><figcaption><h3>Second Annual Trivia Night</h3><p>October 20, 2026 · Charcoal House, La Mesa</p></figcaption></figure>
+        <figure class="ev ev-b"><div class="ph"><img src="images/ae3662_9c0f12b194dc4288908cdab08f5c01ec~mv2.jpg" alt="Four guests in gowns in front of the AABA banner at the gala" loading="lazy"></div><figcaption><h3>Inaugural Gala</h3><p>AABASD’s first annual gala</p></figcaption></figure>
+        <figure class="ev ev-c"><div class="ph"><img src="images/ae3662_095f326d4cfa440db65c472e57a75654~mv2.jpg" alt="Members talking around a long dinner table" loading="lazy"></div><figcaption><h3>Winter Social</h3><p>Fairouz Cafe &amp; Gallery</p></figcaption></figure>
+        <figure class="ev ev-d"><div class="ph"><img src="images/ae3662_5f98251f1f36432fa712e940212ca3b7~mv2.jpg" alt="The 2026 trivia champions holding the belt" loading="lazy"></div><figcaption><h3>Trivia champions</h3><p>SDVLP took home the belt in 2026</p></figcaption></figure>
+        <figure class="ev ev-e"><div class="ph"><img src="images/ae3662_217be066c3144fa792505f958534a7da~mv2.jpg" alt="Two gala guests taking a selfie" loading="lazy"></div><figcaption><h3>Gala photos</h3><p>More from the Inaugural Gala</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="paths" aria-label="Scholarship, endorsements and donations">
+    <div class="wrap">
+      <div class="path" id="scholarship"><h2>Scholarship</h2><p>The Honorable Nadia Jamil Keilani Social Impact Scholarship supports law students. Applications for 2026 closed on February 27, 2026.</p><a class="more" href="#scholarship">Read about the scholarship</a></div>
+      <div class="path" id="endorsements"><h2>Endorsements</h2><p>Judicial candidates may seek the endorsement of the AABA-SD.</p><a class="more" href="#endorsements">How endorsement works</a></div>
+      <div class="path" id="donate"><h2>Donate</h2><p>Gifts help fund events, mentorship and the scholarship.</p><a class="btn btn-join" href="#donate">Donate to AABASD</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div><h2>Get Involved</h2><p>Please email us to learn more about any open board or volunteer positions.</p><p><a href="mailto:aabasandiego@gmail.com">aabasandiego@gmail.com</a></p></div>
+    <div><ul><li><a href="#about">About the Board</a></li><li><a href="#events">Events</a></li><li><a href="#join">Join</a></li><li><a href="#scholarship">Scholarship</a></li><li><a href="#endorsements">Endorsements</a></li><li><a href="#donate">Donate</a></li></ul></div>
+    <div><p>An affiliate member of the San Diego Unity Bar.</p></div>
+  </div>
+  <div class="wrap legal">©2026 Arab American Bar Association of San Diego. All Rights Reserved.</div>
+</footer>
+<script>
+const b=document.querySelector('.menu-btn'),m=document.getElementById('mnav');
+b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));o?m.removeAttribute('data-open'):m.setAttribute('data-open','');});
+</script>
+</body>
+</html>
